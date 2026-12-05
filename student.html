@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Excel Quest – Join the Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body class="student-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- JOIN SCREEN -->
+  <section id="join" class="screen join-screen">
+    <div class="join-card card pop-in">
+      <div class="join-robot" id="joinRobot"></div>
+      <h1 class="game-title">EXCEL QUEST<span>The Spreadsheet Challenge!</span></h1>
+      <form id="joinForm" autocomplete="off">
+        <label class="field">
+          <span>1. Classroom code</span>
+          <input id="code" name="code" type="text" inputmode="text" maxlength="6" placeholder="ABC123" required
+                 autocapitalize="characters" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>2. Your full name</span>
+          <input id="name" name="name" type="text" maxlength="40" placeholder="First and last name" required>
+        </label>
+        <div class="field">
+          <span>3. Pick your avatar</span>
+          <div id="avatars" class="avatar-pick" role="radiogroup" aria-label="Choose an avatar"></div>
+        </div>
+        <button class="btn btn-big btn-go" type="submit" id="joinBtn">JOIN THE QUEST 🚀</button>
+        <p id="joinMsg" class="form-msg" role="alert"></p>
+      </form>
+    </div>
+    <p class="foot-note">No account or password needed. Ask your teacher for the code.</p>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game" class="screen hidden">
+    <header class="topbar">
+      <div class="player">
+        <span class="player-avatar" id="pAvatar">🦊</span>
+        <div><div class="player-name" id="pName">Player</div><div class="player-title" id="pTitle">Rookie Explorer</div></div>
+      </div>
+      <div class="stats">
+        <span class="stat" title="Stars"><b id="pStars">0</b> ⭐</span>
+        <span class="stat" title="XP points"><b id="pPoints">0</b> XP</span>
+        <span class="stat badges-stat" title="Badges" id="pBadges"></span>
+        <span class="conn" id="conn" title="Connection"><i></i><span>Connecting…</span></span>
+        <button class="icon-btn" id="muteBtn" type="button" aria-label="Sound on or off">🔊</button>
+      </div>
+    </header>
+    <nav class="progress-map" id="map" aria-label="Mission map"></nav>
+    <main id="stage" class="stage" aria-live="polite"></main>
+  </section>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card card" id="modalCard"></div></div>
+
+  <script type="module" src="js/student.js"></script>
+</body>
+</html>

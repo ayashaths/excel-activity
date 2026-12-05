@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Quest – Classroom Simulator (testing)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher-page sim-page">
+  <header class="t-header"><div class="brand">🧪 <b>EXCEL QUEST</b> <span>Classroom simulator – for testing before a lesson</span></div></header>
+  <main class="t-main narrow">
+    <div class="card">
+      <h2>Simulate a class of students</h2>
+      <p class="muted">Create a game room on the teacher dashboard, then type its code here. Fake students join, stay connected and
+        (in auto mode) answer each mission with random answers after a random delay, exactly like real devices.
+        Open the teacher dashboard in another window to watch everything update live.</p>
+      <form id="simForm" class="row-form">
+        <input id="simCode" placeholder="Room code" maxlength="6" required>
+        <input id="simCount" type="number" min="1" max="40" value="25" style="max-width:110px" title="Number of students">
+        <button class="btn btn-go" type="submit">Join students</button>
+      </form>
+      <div class="row-form">
+        <label><input type="checkbox" id="simAuto" checked> Auto-answer each mission (10–60 s delay)</label>
+        <button class="btn btn-sm" id="simNow" type="button">Everyone answer now</button>
+        <button class="btn btn-sm btn-ghost" id="simDrop" type="button">Disconnect 5 students</button>
+        <button class="btn btn-sm btn-ghost" id="simBack" type="button">Reconnect everyone</button>
+      </div>
+      <p id="simLog" class="muted"></p>
+    </div>
+    <div class="card"><table class="students"><thead><tr><th>Student</th><th>Connection</th><th>Mission</th><th>Status</th><th>Points</th></tr></thead><tbody id="simRows"></tbody></table></div>
+  </main>
+  <script type="module" src="js/simulate.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Quest – Teacher Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🏫</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body class="teacher-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- LOGIN -->
+  <section id="login" class="screen join-screen hidden">
+    <div class="join-card card pop-in">
+      <div class="join-robot" id="loginRobot"></div>
+      <h1 class="game-title">EXCEL QUEST<span>Teacher Dashboard</span></h1>
+      <form id="loginForm">
+        <label class="field"><span>Email</span><input id="email" type="email" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-big btn-go" type="submit" id="loginBtn">Sign in</button>
+        <p class="form-msg" id="loginMsg" role="alert"></p>
+        <button class="link-btn" type="button" id="forgotBtn">Forgot password?</button>
+      </form>
+    </div>
+    <p class="foot-note">Students do not sign in here – they use the <a href="student.html">student page</a>.</p>
+  </section>
+
+  <!-- HOME: sessions -->
+  <section id="home" class="screen hidden">
+    <header class="t-header">
+      <div class="brand">🤖 <b>EXCEL QUEST</b> <span>Teacher</span></div>
+      <div class="t-user"><span id="tEmail"></span><button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Sign out</button></div>
+    </header>
+    <main class="t-main narrow">
+      <div class="card">
+        <h2>🎮 Start a new classroom game</h2>
+        <form id="newForm" class="row-form">
+          <input id="className" type="text" maxlength="60" placeholder="Class name, e.g. Grade 5A" required>
+          <button class="btn btn-go" type="submit">Create game room</button>
+        </form>
+        <p class="muted">A new room gets its own joining code. Students’ answers and points are kept separately for each room.</p>
+      </div>
+      <div class="card">
+        <h2>📚 Your recent game rooms</h2>
+        <div id="sessions" class="session-list"><p class="muted">Loading…</p></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dash" class="screen hidden">
+    <header class="t-header">
+      <div class="brand"><button class="icon-btn" id="backBtn" type="button" title="All rooms">←</button> 🤖 <b>EXCEL QUEST</b> <span id="dClass"></span></div>
+      <div class="t-user">
+        <span class="conn" id="tConn"><i></i><span>Live</span></span>
+        <button class="btn btn-ghost btn-sm" id="presentBtn" type="button">🖥 Presentation mode</button>
+      </div>
+    </header>
+    <main class="t-main">
+      <div class="dash-top">
+        <div class="card join-info">
+          <div>
+            <div class="mini-label">JOIN CODE</div>
+            <div class="join-code" id="dCode">------</div>
+            <div class="join-link"><input id="dLink" readonly><button class="btn btn-sm" id="copyBtn" type="button">Copy link</button></div>
+          </div>
+          <div class="qr" id="dQr"></div>
+        </div>
+        <div class="card status-card">
+          <div class="mini-label">GAME STATUS</div>
+          <div class="status-line" id="dStatus">Lobby</div>
+          <div class="counters">
+            <div class="counter"><b id="cConnected">0</b><span>Connected</span></div>
+            <div class="counter good"><b id="cDone">0</b><span>Finished</span></div>
+            <div class="counter warn"><b id="cWorking">0</b><span>Still working</span></div>
+            <div class="counter"><b id="cClass">0</b><span>Class points</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card controls">
+        <button class="ctl start"   data-act="start"   type="button">▶ START GAME</button>
+        <button class="ctl release" data-act="release" type="button">🚦 RELEASE ACTIVITY</button>
+        <button class="ctl next"    data-act="next"    type="button">⏭ NEXT ACTIVITY</button>
+        <button class="ctl lock"    data-act="lock"    type="button">🔒 LOCK ACTIVITY</button>
+        <button class="ctl results" data-act="toggle_results" type="button">📊 SHOW RESULTS</button>
+        <button class="ctl lb"      data-act="toggle_leaderboard" type="button">🏆 SHOW LEADERBOARD</button>
+        <button class="ctl end"     data-act="end"     type="button">🏁 END GAME</button>
+      </div>
+
+      <nav class="progress-map teacher-map" id="dMap"></nav>
+
+      <div class="dash-grid">
+        <div class="card table-card">
+          <div class="card-head"><h2>👩‍🎓 Students</h2><span class="muted" id="dTableNote"></span></div>
+          <div class="table-scroll">
+            <table class="students">
+              <thead><tr><th>Student</th><th>Current activity</th><th>Status</th><th>Points</th><th>Time</th><th>Answers</th><th>Total</th><th></th></tr></thead>
+              <tbody id="dRows"><tr><td colspan="8" class="muted">Waiting for students to join…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="side-col">
+          <div class="card" id="lbPanel">
+            <div class="card-head"><h2>🏆 Leaderboard</h2><span class="pill" id="lbVis"></span></div>
+            <div id="dLb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="resultsPanel">
+        <div class="card-head"><h2>📊 Results – <span id="rTitle"></span></h2><button class="btn btn-sm" id="csvBtn" type="button">⬇ Download all results (CSV)</button></div>
+        <div id="rBody"></div>
+      </div>
+    </main>
+  </section>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card card wide" id="modalCard"></div></div>
+  <div id="setupWarn" class="setup-warn hidden">
+    <h2>⚙️ Setup needed</h2>
+    <p>Open <code>js/config.js</code> and paste your Supabase Project URL and anon key, then run <code>supabase/schema.sql</code> in the Supabase SQL editor. See README.md.</p>
+  </div>
+
+  <script type="module" src="js/teacher.js"></script>
+</body>
+</html>

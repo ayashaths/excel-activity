@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Quest – Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body class="present-page">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="p-header">
+    <div class="p-brand"><span class="p-robot" id="pRobot"></span><div><div class="game-title small">EXCEL QUEST</div><div class="p-sub" id="pClass">The Spreadsheet Challenge!</div></div></div>
+    <div class="p-code-mini" id="pCodeMini"></div>
+    <button class="icon-btn" id="fsBtn" type="button" title="Full screen">⛶</button>
+  </header>
+  <main id="pStage" class="p-stage"><div class="card hero-card"><p>Loading…</p></div></main>
+  <nav class="progress-map p-map" id="pMap"></nav>
+  <script type="module" src="js/present.js"></script>
+</body>
+</html>
